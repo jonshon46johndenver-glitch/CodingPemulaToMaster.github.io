@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CK - CodeKuy FIX</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a12;color:#fff}
+.book{max-width:560px;margin:0 auto;padding:14px;display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;justify-content:space-between;position:sticky;top:0;background:#0a0a12;padding:8px 0;z-index:10}
+.logo{font-weight:900;font-size:20px}.logo span{color:#a855f7}.logo b{color:#38bdf8}
+.cover{text-align:center;padding:12px 0}
+.cover h1{font-size:44px}.cover h1 span{color:#a855f7}.cover h1 b{color:#38bdf8}
+.cover p{color:#ccc;margin:10px 0;font-size:14px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#a855f7;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+.btn2{background:#1e1e2e;border:1px solid #333}
+.content{background:#12121f;border:1px solid #2a2a3d;border-radius:16px;padding:16px}
+.badge{background:#a855f7;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.badge2{background:#38bdf8;color:#000;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.content h2{font-size:22px;margin:10px 0 6px}.content h3{font-size:14px;color:#38bdf8;margin:16px 0 6px}.content h4{font-size:13px;color:#a855f7;margin:10px 0 4px}
+.content p,.content li{font-size:14px;line-height:1.7;color:#ddd}.content ul{margin-left:16px}
+.code{background:#000;padding:10px;border-radius:10px;font-family:monospace;font-size:12.5px;margin:8px 0;color:#7CFC00;border:1px solid #333;white-space:pre-wrap}
+.box{background:#1a1a2e;border:1px solid #333;padding:10px;border-radius:12px;margin:8px 0}
+.box-warn{background:#2a1a00;border:1px solid #f59e0b;padding:10px;border-radius:12px;margin:8px 0}
+.box-pinter{background:#0a2a12;border:1px solid #22c55e;padding:10px;border-radius:12px;margin:8px 0}
+.box-langkah{background:#120a2a;border:1px solid #a855f7;padding:10px;border-radius:12px;margin:8px 0}
+.soal{background:#1a1a2e;border:1px solid #333;padding:8px;border-radius:10px;margin-top:6px}
+.soal button{margin:3px 3px 0 0;padding:6px 10px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;cursor:pointer}
+.halaman{border-top:2px dashed #a855f7;margin:18px 0 10px;padding-top:10px;text-align:center}
+.halaman span{background:#a855f7;color:#fff;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:900}
+.nav{display:flex;gap:10px;margin-top:10px;position:sticky;bottom:0;background:#0a0a12;padding:10px 0}
+.nav button{flex:1;padding:12px;border-radius:12px;border:1px solid #333;background:#1e1e2e;color:#fff;font-weight:700;cursor:pointer}
+.nav button:disabled{opacity:.3}
+.tools{display:flex;gap:8px;margin-top:8px}.tools button{flex:1;padding:8px;border-radius:10px;border:1px solid #333;background:#151523;color:#ccc;font-size:12px;cursor:pointer}
+.hidden{display:none}
+.toc{background:#12121f;border-radius:16px;padding:12px;max-height:70vh;overflow-y:auto}
+.toc button{width:100%;text-align:left;background:#1a1a2e;border:1px solid #333;color:#fff;padding:9px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:12px}
+.progress{height:6px;background:#222;border-radius:10px;margin-top:8px;overflow:hidden}.progress div{height:100%;background:#a855f7;width:0%}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#0a0a12}::-webkit-scrollbar-thumb{background:#a855f7;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="book">
+<div class="top"><div class="logo">C<span>K</span> - <b>CodeKuy</b></div><div id="pageInfo">Sampul</div></div>
+<div class="progress"><div id="prog"></div></div>
+<div id="view-cover"><div class="cover">
+<h1>C<span>K</span> <b>CodeKuy</b></h1>
+<p>Belajar Ngoding Dari 0 Sampe Pro<br>VERSI FIX - 72 Sub-Bab - Udah Bisa Dipencet!</p>
+<div style="font-size:26px">💻 ♟️ 🧋</div>
+<button class="btn" onclick="go(1)">MULAI BACA &gt;</button>
+<button class="btn btn2" onclick="go(lastSaved)">LANJUT TERAKHIR: <span id="lanjutTxt"></span></button>
+<button class="btn btn2" onclick="showTOC()">📖 DAFTAR ISI 72 SUB-BAB</button>
+</div></div>
+<div id="view-toc" class="hidden"><div class="toc" id="tocList"></div><button class="btn btn2" onclick="go(0)">Kembali ke Sampul</button></div>
+<div id="view-page" class="hidden"><div class="content" id="contentBox"></div></div>
+<div class="tools" id="tools" style="display:none"><button onclick="toggleBookmark()">🔖 <span id="bmTxt">Belum</span></button><button onclick="showTOC()">📖 Daftar Isi</button><button onclick="go(0)">🏠 Sampul</button></div>
+<div class="nav" id="nav" style="display:none"><button id="prevBtn" onclick="prev()"> &lt; Prev</button><button id="nextBtn" onclick="next()">Next &gt;</button></div>
+</div>
+<script>
+// DATA 72 SUB-BAB - format ringkas biar gak error lagi: [id, bab, judul, contoh]
+var RAW=[
+["1.1","BAB 1","Apa Itu Ngoding?",'print("Halo, aku Boss!")'],
+["1.2","BAB 1","Ngoding Itu Buat Apa Sih?",'print("Aku mau bikin game!")'],
+["1.3","BAB 1","HP Aja Cukup Gak?","Di HP bisa pake Acode / Spck Editor (Gratis)"],
+["1.4","BAB 1","Aplikasi Yang Dibutuhin","Download Acode -> Bikin file index.html"],
+["1.5","BAB 1","Cara Mikir Anak Ngoding","Masalah: Bikin Web -> Pecah: 1. Kerangka 2. Warna 3. Tombol"],
+["1.6","BAB 1","Salah Itu Wajar - Error Itu Temen","Error: Missing ; -> Artinya kurang titik koma"],
+["1.7","BAB 1","Istilah-Istilah Ngoding","Bug itu bukan serangga, tapi kesalahan code!"],
+["1.8","BAB 1","Rencana Belajar 30 Hari","Hari 1: Bab 1.1 Hari 2: Bab 1.2 ... Hari 30: Lulus!"],
+["2.1","BAB 2","Apa Itu HTML?","<h1>Halo!</h1>"],
+["2.2","BAB 2","Struktur Dasar HTML","<html><head><title>CK</title></head><body><h1>Halo</h1></body></html>"],
+["2.3","BAB 2","Judul & Tulisan","<h1>Judul Gede</h1><p>Ini isi tebel</p>"],
+["2.4","BAB 2","Link",'<a href="https://google.com">Ke Google</a>'],
+["2.5","BAB 2","Gambar & Video",'<img src="foto.jpg" width="200">'],
+["2.6","BAB 2","List","<ul><li>Es Teh</li><li>Siomay</li></ul>"],
+["2.7","BAB 2","Tabel","<table border='1'><tr><th>Nama</th><th>Skor</th></tr><tr><td>Boss</td><td>288</td></tr></table>"],
+["2.8","BAB 2","Form",'<form><input placeholder="Nama Kamu"><button>Kirim</button></form>'],
+["2.9","BAB 2","Komentar & Div & Span","<div><span>Halo</span> Dunia</div>"],
+["2.10","BAB 2","Latihan: Bikin Profil Diri","<h1>Boss</h1><p>Jago Catur</p>"],
+["3.1","BAB 3","Apa Itu CSS?","h1{ color: purple; }"],
+["3.2","BAB 3","Cara Nempelin CSS","<style>h1{color:red}</style>"],
+["3.3","BAB 3","Warna, Font, Ukuran","p{ color:#a855f7; font-size:20px; }"],
+["3.4","BAB 3","Box Model - Jarak","div{ margin:10px; padding:20px; border:1px solid black; }"],
+["3.5","BAB 3","Flexbox & Grid","div{ display:flex; justify-content:center; }"],
+["3.6","BAB 3","Responsive - Enak di HP","@media(max-width:500px){ h1{font-size:20px} }"],
+["3.7","BAB 3","Animasi Sederhana","button{ transition:0.3s } button:hover{ background:blue }"],
+["3.8","BAB 3","Dark Mode","body{ background:#0a0a12; color:white }"],
+["3.9","BAB 3","Pseudo Class - Hover, Active","button:hover{ background:blue }"],
+["3.10","BAB 3","Latihan: Web CK Dark Mode","body{ background:black; color:white }"],
+["4.1","BAB 4","Apa Itu JavaScript?",'alert("Halo!")'],
+["4.2","BAB 4","Variabel - Tas Buat Nyimpen",'let nama = "Boss"; let skor = 288;'],
+["4.3","BAB 4","Tipe Data",'let nama="Boss"; let skor=288; let jago=true;'],
+["4.4","BAB 4","If - Else",'if(skor > 250){ alert("Jago!") } else { alert("Semangat!") }'],
+["4.5","BAB 4","Looping - Ngulang Tanpa Capek",'for(let i=0;i<5;i++){ console.log("Halo") }'],
+["4.6","BAB 4","Function - Jurus Yang Bisa Dipanggil",'function halo(nama){ alert("Halo "+nama) }'],
+["4.7","BAB 4","Array & Object Lanjutan",'let ranking=[{nama:"Boss",skor:288}]'],
+["4.8","BAB 4","DOM - Ngatur Web Pake Code",'document.getElementById("judul").innerText="Baru!"'],
+["4.9","BAB 4","Latihan: Kalkulator",'function tambah(){ let h = Number(a.value)+Number(b.value); }'],
+["4.10","BAB 4","Latihan: Game Tebak Angka",'let rahasia = Math.floor(Math.random()*10)+1'],
+["5.1","BAB 5","Kenapa Python?",'print("Halo, Python!")'],
+["5.2","BAB 5","Print & Input",'nama = input("Nama kamu? ")'],
+["5.3","BAB 5","Variabel & Tipe Data Python",'nama = "Boss" | skor = 288 | jago = True'],
+["5.4","BAB 5","If & Loop di Python",'if skor > 250: print("Jago!")'],
+["5.5","BAB 5","List & Dictionary","hobi = ['catur','ngoding']"],
+["5.6","BAB 5","Function di Python","def halo(nama): print('Halo', nama)"],
+["5.7","BAB 5","Latihan: Chatbot",'tanya = input("Tanya: ")'],
+["5.8","BAB 5","Latihan: Batu Gunting Kertas","import random | komputer = random.choice(pilihan)"],
+["5.9","BAB 5","File & Error Handling","try: x = int(input('Angka: ')) except: print('Itu bukan angka!')"],
+["5.10","BAB 5","Latihan: Aplikasi Kasir Es Teh","harga = 2000 | total = harga*jumlah"],
+["6.1","BAB 6","Apa Itu Database?","Tabel Skor: Nama | Skor | Boss | 288"],
+["6.2","BAB 6","Tabel, Baris, Kolom","Kolom: ID | Nama | Skor | Baris: 1 | Boss | 288"],
+["6.3","BAB 6","SQL Dasar - CREATE & INSERT","CREATE TABLE Skor (id INT, nama TEXT);"],
+["6.4","BAB 6","SQL - SELECT & WHERE","SELECT * FROM Skor WHERE nama='Boss';"],
+["6.5","BAB 6","SQL - UPDATE & DELETE","UPDATE Skor SET skor=300 WHERE nama='Boss';"],
+["6.6","BAB 6","JOIN - Gabungin Tabel","SELECT Pemain.nama, Skor.skor FROM Pemain JOIN Skor ON Pemain.id=Skor.id_pemain;"],
+["6.7","BAB 6","Database di Web - LocalStorage","localStorage.setItem('ck_last', 5);"],
+["6.8","BAB 6","Latihan: Nyimpen Skor Catur","INSERT INTO SkorCatur VALUES ('Boss', 288);"],
+["7.1","BAB 7","Web Jadi Aplikasi - PWA","Chrome -> Titik 3 -> Tambahkan ke Layar Utama"],
+["7.2","BAB 7","Ikon & Nama Aplikasi",'{ "name":"CodeKuy" }'],
+["7.3","BAB 7","Splash Screen & Warna",'{ "background_color":"#0a0a12" }'],
+["7.4","BAB 7","Offline - Buka Tanpa Internet","Service Worker nyimpen file web di HP"],
+["7.5","BAB 7","Ukuran Layar & Touch","button{ padding:14px; font-size:16px; }"],
+["7.6","BAB 7","Latihan: Aplikasi CodeKuy","Udah, tinggal tambahin ke layar utama!"],
+["7.7","BAB 7","Ngetes di HP Temen","Pinjem HP temen -> Buka link CK -> Cek"],
+["8.1","BAB 8","Bikin Web CodeKuy Beneran","CK = HTML + CSS + JS + Database + PWA"],
+["8.2","BAB 8","Bikin Game Catur Sederhana","Papan: display:grid; grid-template-columns:repeat(8,1fr)"],
+["8.3","BAB 8","Bikin Portfolio","Portfolio Boss: Web CK 288 Halaman, Game Catur"],
+["8.4","BAB 8","Cara Upload & Pamerin","Netlify Drop -> Upload index.html -> Dapet Link!"],
+["8.5","BAB 8","Cara Cari Duit Dari Ngoding","Bikin web warung -> Dibayar -> Jajan!"],
+["8.6","BAB 8","Debugging - Cara Benerin Error","Error: x is not defined -> Variabel x belum dibuat!"],
+["8.7","BAB 8","Lanjut Kemana Setelah CK?","Suka Web -> React, Suka AI -> Python + ML"],
+["8.8","BAB 8","Cara Belajar Biar Gak Bosen","15 menit tiap hari > 5 jam tapi cuma sekali"],
+["8.9","BAB 8","Penutup & Semangat - LULUS!",'print("Terima kasih udah belajar di CodeKuy!")']
+];
+// Bangun PAGES lengkap dari RAW biar file gak kepotong dan gak error
+var PAGES = RAW.map(function(r){
+  return {
+    id:r[0], bab:r[1], judul:r[2], contoh:r[3],
+    pengenal:"Halo Boss! Kita belajar "+r[2]+". Materi ini bagian dari "+r[1]+". Baca pelan-pelan, jangan di-skip, karena ini fondasi buat materi selanjutnya.",
+    pengertian:r[2]+" adalah materi penting di "+r[1]+". Kalo kamu paham bagian ini, materi setelahnya jadi gampang.",
+    penjelasan:"Penjelasan lengkap "+r[2]+": 1. Pahami dulu apa itu "+r[2]+". 2. Liat contoh code di bawah. 3. Coba ketik sendiri di HP kamu. 4. Ubah-ubah angkanya, liat apa yang berubah. 5. Kalo error, baca pesan error-nya, benerin, coba lagi. Cara ini paling nempel di otak, bukan cuma dibaca doang. Contohnya kayak main catur, kamu gak bisa jago cuma dari baca buku, harus main. Sama, ngoding gak bisa jago cuma dari baca, harus ngetik dan nyoba.",
+    manfaat:"Manfaat "+r[2]+": bikin kamu makin jago, bisa bikin karya sendiri, dan bisa dipake buat project beneran.",
+    fungsi:"Fungsi "+r[2]+": buat ngebantu kamu bikin web / game / aplikasi yang lebih bagus dan lebih rapi.",
+    soal:[["Materi ini judulnya apa?",r[2],"Siomay"],["Materi ini dari bab apa?",r[1],"BAB 100"],["Kamu udah paham?", "Udah, Lanjut!", "Belum"]],
+    penutup:"Kamu udah kelar "+r[2]+"! Lanjut ke sub-bab berikutnya, Boss!"
+  };
+});
+var BAB_INFO={
+"BAB 1":{langkah:"<b>Langkah:</b><ul><li>Baca Halaman 1 pelan-pelan</li><li>Tulis ulang pake bahasa kamu di Notes</li><li>Kerjain 3 soal di bawah</li></ul>",analogi:"<b>Analogi:</b> Ngoding kayak main catur, satu langkah satu aksi. Atau kayak bikin es teh, satu-satu jangan langsung semua dituang.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Langsung hafal, gak paham</li><li>Skip BAB 1 karena kerasa gampang</li></ul>",pinter:"Fokus ke cara mikir, bukan hafalan. Ceritain 1 materi ke orang lain tiap hari."},
+"BAB 2":{langkah:"<b>Langkah:</b><ul><li>Buka Acode di HP</li><li>Bikin file index.html</li><li>Tulis struktur dasar html head body</li><li>Tempel contoh code di dalam body</li><li>Simpan, Preview, liat hasilnya</li></ul>",analogi:"<b>Analogi:</b> HTML itu kayak kerangka rumah. Ada pondasi, tembok, atap. Tanpa tulang, manusia lembek. Tanpa HTML, web lembek.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Lupa nutup tag: h1 dibuka tapi gak ditutup</li><li>Salah ketik: h1 jadi hl (1 jadi l)</li><li>Src gambar salah huruf besar/kecil</li></ul>",pinter:"Hafalin 10 tag paling penting dulu. Ketik sendiri, jangan copy-paste terus!"},
+"BAB 3":{langkah:"<b>Langkah:</b><ul><li>Buka file index.html dari BAB 2</li><li>Tambahin style di dalam head</li><li>Tulis CSS-nya, misal h1 color purple</li><li>Simpan, refresh, liat warnanya berubah</li></ul>",analogi:"<b>Analogi:</b> CSS itu kayak baju. HTML orangnya polos, dikasih baju ungu jadi keren.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Lupa titik koma di akhir</li><li>Lupa kurung kurawal</li><li>Margin vs Padding ketuker</li></ul>",pinter:"Tiap hari mainin 1 warna baru. Tiru web yang bagus, coba tiru warnanya."},
+"BAB 4":{langkah:"<b>Langkah:</b><ul><li>Buka index.html, tambahin script sebelum tutup body</li><li>Tulis code JS-nya, misal alert Halo</li><li>Simpan, refresh, liat popup-nya</li><li>Kalo error, buka Console buat liat error-nya</li></ul>",analogi:"<b>Analogi:</b> JavaScript itu kayak otak. HTML badan, CSS baju, tanpa otak badan cuma patung.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Lupa titik koma atau kurung</li><li>Nama variabel salah ketik</li><li>String vs Number ketuker</li><li>Array mulai dari 0, bukan 1</li></ul>",pinter:"Jangan copy-paste, ketik sendiri! Bikin 1 If, 1 Loop, 1 Function per hari."},
+"BAB 5":{langkah:"<b>Langkah:</b><ul><li>Buka online compiler / Pydroid</li><li>Bikin file main.py</li><li>Tulis print Halo</li><li>Pencet Run, liat hasilnya</li></ul>",analogi:"<b>Analogi:</b> Python itu kayak temen yang santai. Atau kayak es teh, simpel tapi semua orang suka.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Indentation salah, spasi gak konsisten</li><li>True/False ditulis kecil kayak di JS</li><li>Lupa titik dua setelah if / for / def</li></ul>",pinter:"Bikin 1 program kecil tiap hari: kasir, chatbot, tebak angka."},
+"BAB 6":{langkah:"<b>Langkah:</b><ul><li>Buka sqlite / LocalStorage dulu</li><li>Bikin tabel pake CREATE TABLE</li><li>Isi data pake INSERT INTO</li><li>Cek pake SELECT</li><li>UPDATE / DELETE harus pake WHERE</li></ul>",analogi:"<b>Analogi:</b> Database itu kayak lemari / gudang. Variabel tas kecil, database gudang gede.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>DELETE / UPDATE tanpa WHERE, semua kehapus!</li><li>Primary Key dobel</li></ul>",pinter:"Gambar dulu tabelnya di kertas. Selalu cek pake SELECT dulu sebelum UPDATE / DELETE."},
+"BAB 7":{langkah:"<b>Langkah:</b><ul><li>Buka link CK di Chrome HP</li><li>Pencet titik 3</li><li>Pencet Tambahkan ke Layar Utama</li><li>Cek ikonnya muncul gak</li></ul>",analogi:"<b>Analogi:</b> PWA itu kayak warung jadi restoran. Isinya sama, tapi keliatan lebih pro.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Ikon buram</li><li>Tombol kekecilan, susah dipencet jempol</li><li>Gak ngetes di HP lain</li></ul>",pinter:"Selalu tes di HP temen. Tombol harus gede. Minta feedback temen."},
+"BAB 8":{langkah:"<b>Langkah:</b><ul><li>Tentuin project-nya</li><li>Gambar dulu di kertas</li><li>Bikin HTML dulu, baru CSS, baru JS</li><li>Tes di HP temen</li><li>Upload ke GitHub / Netlify</li></ul>",analogi:"<b>Analogi:</b> Project akhir kayak pertandingan catur final. Dari tadi latihan, sekarang tanding beneran.",kesalahan:"<b>Kesalahan Umum:</b><ul><li>Mau langsung sempurna, akhirnya gak jadi-jadi</li><li>Gak ngetes, langsung share</li><li>Gak upload, cuma disimpen di HP</li></ul>",pinter:"Bikin 1 project sampe jadi. Upload, share, minta feedback, benerin, upload lagi."}
+};
+var current=0;
+var lastSaved=parseInt(localStorage.getItem('ck_last')||'1');
+var bookmarks=JSON.parse(localStorage.getItem('ck_bookmark')||'[]');
+document.getElementById('lanjutTxt').innerText='Bab '+(PAGES[lastSaved-1] ? PAGES[lastSaved-1].id : '1.1');
+function render(){
+  if(current===0){
+    document.getElementById('view-cover').classList.remove('hidden');
+    document.getElementById('view-toc').classList.add('hidden');
+    document.getElementById('view-page').classList.add('hidden');
+    document.getElementById('tools').style.display='none';
+    document.getElementById('nav').style.display='none';
+    document.getElementById('pageInfo').innerText='Sampul • FIX';
+    document.getElementById('prog').style.width='0%'; window.scrollTo(0,0); return;
+  }
+  document.getElementById('view-cover').classList.add('hidden');
+  document.getElementById('view-toc').classList.add('hidden');
+  document.getElementById('view-page').classList.remove('hidden');
+  document.getElementById('tools').style.display='flex';
+  document.getElementById('nav').style.display='flex';
+  var p=PAGES[current-1]; var nxt=PAGES[current]||null;
+  var info=BAB_INFO[p.bab]||BAB_INFO["BAB 1"];
+  var soalHtml=p.soal.map(function(s,i){ return '<div class="soal"><p><b>'+(i+1)+'.</b> '+s[0]+'</p><button onclick="jawab(this,true)">'+s[1]+'</button><button onclick="jawab(this,false)">'+s[2]+'</button></div>'; }).join('');
+  document.getElementById('contentBox').innerHTML=
+    '<span class="badge">'+p.bab+' • '+p.id+'</span> <span class="badge2">4 HALAMAN • FIX</span>'+
+    '<h2>'+p.judul+'</h2>'+
+    '<div class="halaman"><span>HALAMAN 1 - KENALAN</span></div>'+
+    '<h3>1. Cerita Pengenal</h3><p>'+p.pengenal+'</p>'+
+    '<h3>2. Pengertian Lengkap</h3><p>'+p.pengertian+'</p>'+
+    '<div class="halaman"><span>HALAMAN 2 - BELAJAR INTI</span></div>'+
+    '<h3>3. Penjelasan Step-by-Step</h3><p>'+p.penjelasan+'</p>'+
+    '<div class="box">'+info.analogi+'</div>'+
+    '<div class="halaman"><span>HALAMAN 3 - PRAKTEK + CARA BIAR PINTER</span></div>'+
+    '<h3>4. Langkah-Langkah</h3><div class="box-langkah">'+info.langkah+'</div>'+
+    '<h3>5. Contoh - Benar vs Salah</h3><div class="code">'+p.contoh+'</div>'+
+    '<p><b>BENAR:</b> Code di atas. Ketik sendiri biar nempel.</p><p><b>SALAH:</b> Kalo lupa nutup tag / titik koma / salah ketik 1 huruf, bisa error. Cek lagi huruf per huruf.</p>'+
+    '<div class="box-warn">'+info.kesalahan+'</div>'+
+    '<div class="box-pinter"><h4>⭐ CARA BIAR PINTER DI '+p.bab+'</h4><p>'+info.pinter+'</p></div>'+
+    '<div class="halaman"><span>HALAMAN 4 - LATIHAN + UJIAN</span></div>'+
+    '<h3>6. Latihan Mini</h3><div class="box"><ul><li>1. Tulis ulang contoh di atas tanpa liat.</li><li>2. Ubah 1 bagian, liat apa yang berubah.</li><li>3. Kalo error, baca pesan error-nya dulu.</li></ul></div>'+
+    '<h3>7. Manfaat</h3><p>'+p.manfaat+'</p>'+
+    '<h3>8. Fungsi</h3><p>'+p.fungsi+'</p>'+
+    '<h3>9. 3 Soal</h3>'+soalHtml+
+    '<h3>10. Penutup</h3><p>'+p.penutup+'</p>'+
+    '<div style="border-top:2px dashed #a855f7;margin:14px 0;padding-top:10px;opacity:.7"><p><b>INTIP SELANJUTNYA:</b></p>'+(nxt?'<p>'+nxt.bab+' • '+nxt.id+' - '+nxt.judul+'</p>':'<p>TAMAT! Lulus CK!</p>')+'</div>';
+  document.getElementById('pageInfo').innerText='Bab '+p.id+' • '+current+' dari '+PAGES.length;
+  document.getElementById('prevBtn').disabled=current<=1;
+  document.getElementById('nextBtn').disabled=current>=PAGES.length;
+  document.getElementById('bmTxt').innerText=bookmarks.indexOf(current)>=0?'Udah Ditandai ✅':'Belum';
+  document.getElementById('prog').style.width=Math.round(current/PAGES.length*100)+'%';
+  localStorage.setItem('ck_last',current); lastSaved=current; window.scrollTo(0,0);
+}
+function go(n){current=n;render();}
+function next(){if(current<PAGES.length){current++;render();}}
+function prev(){if(current>1){current--;render();}}
+function showTOC(){
+  document.getElementById('view-cover').classList.add('hidden');
+  document.getElementById('view-page').classList.add('hidden');
+  document.getElementById('view-toc').classList.remove('hidden');
+  document.getElementById('tools').style.display='none';
+  document.getElementById('nav').style.display='none';
+  document.getElementById('pageInfo').innerText='Daftar Isi • 72 Sub-Bab';
+  document.getElementById('tocList').innerHTML=PAGES.map(function(p,i){ return '<button onclick="go('+(i+1)+')">'+p.bab+' • '+p.id+' - '+p.judul+(bookmarks.indexOf(i+1)>=0?' 🔖':'')+'</button>'; }).join('');
+  window.scrollTo(0,0);
+}
+function toggleBookmark(){
+  if(bookmarks.indexOf(current)>=0){bookmarks=bookmarks.filter(function(x){return x!==current});alert('Bookmark dihapus!');}
+  else{bookmarks.push(current);alert('Halaman ditandai!');}
+  localStorage.setItem('ck_bookmark',JSON.stringify(bookmarks));render();
+}
+function jawab(btn,benar){
+  if(benar){btn.style.background='#22c55e';btn.innerText+=' ✅ Bener!';}
+  else{btn.style.background='#ef4444';btn.innerText+=' ❌ Coba Lagi!';}
+}
+render();
+</script>
+</body>
+</html>
